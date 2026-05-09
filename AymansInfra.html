@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AYMANS INFRA – Irrigation & Water Resources Engineering</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #040f1a;
+    --bg2: #071827;
+    --cyan: #00d4e8;
+    --cyan-dim: rgba(0,212,232,0.15);
+    --cyan-border: rgba(0,212,232,0.25);
+    --blue: #0a7ef0;
+    --text: #e8f4f8;
+    --muted: #8ba8bb;
+    --white5: rgba(255,255,255,0.05);
+    --white10: rgba(255,255,255,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ---- BG ORBS ---- */
+  .orbs {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  }
+  .orb {
+    position: absolute; border-radius: 50%; filter: blur(80px); animation: pulse 6s ease-in-out infinite alternate;
+  }
+  .orb1 { width: 560px; height: 560px; background: rgba(0,180,220,0.12); top: -120px; left: -120px; }
+  .orb2 { width: 480px; height: 480px; background: rgba(10,126,240,0.10); bottom: -100px; right: -100px; animation-delay: 3s; }
+  @keyframes pulse { from { opacity: 0.6; transform: scale(1); } to { opacity: 1; transform: scale(1.08); } }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(4,15,26,0.75); backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--white10);
+    padding: 0 40px;
+  }
+  .nav-inner {
+    max-width: 1300px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 3px;
+    color: var(--cyan);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px;
+    transition: color 0.2s;
+    font-family: 'Syne', sans-serif;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    padding: 9px 22px; border-radius: 50px;
+    background: var(--cyan); color: #000;
+    font-weight: 700; font-size: 0.82rem; text-decoration: none;
+    font-family: 'Syne', sans-serif; letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: #33dff0; transform: translateY(-1px); }
+
+  /* ---- HERO ---- */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 40px 60px;
+  }
+  .hero-inner {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 420px; gap: 80px; align-items: center;
+  }
+  .badge {
+    display: inline-flex; align-items: center;
+    gap: 8px; padding: 7px 18px; border-radius: 50px;
+    background: var(--cyan-dim); border: 1px solid var(--cyan-border);
+    font-size: 0.78rem; font-weight: 600; color: var(--cyan);
+    font-family: 'Syne', sans-serif; letter-spacing: 0.5px;
+    margin-bottom: 24px;
+  }
+  .badge::before { content: '●'; font-size: 0.5rem; color: var(--cyan); }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+  .hero-title span { color: var(--cyan); display: block; }
+  .hero-desc {
+    font-size: 1.1rem; color: var(--muted); max-width: 540px;
+    margin-bottom: 32px; line-height: 1.8;
+  }
+  .founder-card {
+    background: var(--cyan-dim); border: 1px solid var(--cyan-border);
+    border-radius: 20px; padding: 20px 28px; max-width: 400px;
+    margin-bottom: 32px;
+  }
+  .founder-card p { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+  .founder-card h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--cyan); letter-spacing: 2px; margin-top: 2px; }
+  .btn-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 14px 32px; border-radius: 14px;
+    background: var(--cyan); color: #000;
+    font-weight: 700; text-decoration: none; font-family: 'Syne', sans-serif;
+    font-size: 0.9rem; letter-spacing: 0.5px;
+    box-shadow: 0 8px 40px rgba(0,212,232,0.3);
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: #33dff0; transform: translateY(-2px); }
+  .btn-ghost {
+    padding: 14px 32px; border-radius: 14px;
+    border: 1px solid var(--white10); color: var(--muted);
+    text-decoration: none; font-family: 'Syne', sans-serif;
+    font-size: 0.9rem; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* Hero visual */
+  .hero-visual {
+    display: flex; align-items: center; justify-content: center;
+    position: relative; height: 440px;
+  }
+  .rings {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ring {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(0,212,232,0.15);
+  }
+  .ring1 { width: 420px; height: 420px; animation: spin 22s linear infinite; }
+  .ring2 { width: 310px; height: 310px; animation: spin 16s linear infinite reverse; }
+  .ring3 { width: 200px; height: 200px; animation: spin 11s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero-logo-box {
+    position: relative; z-index: 2;
+    width: 220px; height: 220px; border-radius: 40px;
+    background: linear-gradient(135deg, #00c6d7, #0a7ef0);
+    box-shadow: 0 0 80px rgba(0,180,220,0.4);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 20px;
+    animation: float 4s ease-in-out infinite alternate;
+  }
+  @keyframes float { from { transform: translateY(-8px); } to { transform: translateY(8px); } }
+  .hero-logo-box h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem; letter-spacing: 4px; color: #fff;
+  }
+  .hero-logo-box p { font-size: 0.7rem; color: rgba(255,255,255,0.8); margin-top: 6px; font-weight: 500; letter-spacing: 1px; }
+
+  /* ---- SECTION BASE ---- */
+  section { position: relative; z-index: 1; }
+  .sec { padding: 100px 40px; }
+  .sec-alt { background: var(--white5); }
+  .sec-inner { max-width: 1300px; margin: 0 auto; }
+  .sec-head { text-align: center; margin-bottom: 60px; }
+  .sec-head h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    letter-spacing: 1px; line-height: 1;
+    margin-bottom: 12px;
+  }
+  .sec-head h2 span { color: var(--cyan); }
+  .sec-head p { color: var(--muted); font-size: 1rem; max-width: 600px; margin: 0 auto; }
+
+  /* ---- ABOUT ---- */
+  .about-desc {
+    font-size: 1.1rem; color: var(--muted); max-width: 900px;
+    margin: 0 auto 48px; text-align: center; line-height: 1.9;
+  }
+  .branches { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .branch-card {
+    background: var(--white5); border: 1px solid var(--white10);
+    border-radius: 24px; padding: 32px;
+    transition: border-color 0.2s;
+  }
+  .branch-card:hover { border-color: var(--cyan-border); }
+  .branch-card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; color: var(--cyan); font-weight: 700; margin-bottom: 8px; }
+  .branch-card p { color: var(--muted); font-size: 1rem; }
+
+  /* ---- CARDS GRID ---- */
+  .cards4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+  .cards3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .cards2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+
+  .img-card {
+    background: var(--bg2); border: 1px solid var(--white10);
+    border-radius: 24px; overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .img-card:hover { border-color: rgba(0,212,232,0.35); transform: translateY(-6px); }
+  .img-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+  .img-card-body { padding: 24px; }
+  .img-card-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--cyan-dim); margin-bottom: 14px; }
+  .img-card h3 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 600; line-height: 1.4; }
+
+  /* ---- STRENGTHS ---- */
+  .strength-card {
+    background: var(--white5); border: 1px solid var(--white10);
+    border-radius: 24px; padding: 32px;
+    transition: border-color 0.2s;
+  }
+  .strength-card:hover { border-color: var(--cyan-border); }
+  .strength-card .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; color: var(--cyan);
+    margin-bottom: 12px; line-height: 1;
+  }
+  .strength-card p { color: var(--muted); font-size: 1rem; line-height: 1.7; }
+
+  /* ---- PROJECTS ---- */
+  .project-imgs { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-bottom: 48px; }
+  .project-imgs img { width: 100%; height: 260px; object-fit: cover; border-radius: 20px; border: 1px solid var(--white10); transition: transform 0.4s; }
+  .project-imgs img:hover { transform: scale(1.02); }
+  .project-table-wrap {
+    background: var(--bg2); border: 1px solid var(--white10);
+    border-radius: 24px; overflow: hidden; margin-bottom: 24px;
+  }
+  .table-header {
+    padding: 18px 32px;
+    background: rgba(0,212,232,0.08); border-bottom: 1px solid var(--white10);
+  }
+  .table-header h3 {
+    font-family: 'Syne', sans-serif; font-size: 1.1rem;
+    font-weight: 700; color: var(--cyan);
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    padding: 14px 24px; text-align: left;
+    font-size: 0.78rem; font-weight: 600;
+    color: var(--muted); letter-spacing: 0.5px;
+    font-family: 'Syne', sans-serif;
+    border-bottom: 1px solid var(--white10);
+  }
+  td { padding: 16px 24px; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(0,212,232,0.04); }
+  td.sno { color: var(--cyan); font-weight: 600; }
+  .status-badge {
+    display: inline-block; padding: 4px 14px; border-radius: 50px;
+    background: rgba(34,197,94,0.15); color: #4ade80;
+    font-size: 0.75rem; font-weight: 600; font-family: 'Syne', sans-serif;
+  }
+
+  /* ---- PMC ---- */
+  .pmc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pmc-card {
+    background: var(--bg2); border: 1px solid var(--white10);
+    border-radius: 24px; padding: 40px;
+  }
+  .pmc-card h3 {
+    font-family: 'Syne', sans-serif; font-size: 1.3rem;
+    font-weight: 700; color: var(--cyan); margin-bottom: 24px;
+  }
+  .pmc-card li {
+    list-style: none; color: var(--muted); font-size: 0.95rem;
+    padding: 8px 0; border-bottom: 1px solid var(--white10);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .pmc-card li::before { content: '›'; color: var(--cyan); font-size: 1.2rem; }
+  .pmc-card li:last-child { border-bottom: none; }
+
+  /* ---- GROWTH ---- */
+  .growth-box {
+    background: var(--bg2); border: 1px solid var(--white10);
+    border-radius: 32px; padding: 48px 40px 32px;
+  }
+  .bar-chart { display: flex; align-items: flex-end; gap: 16px; height: 320px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .bar {
+    width: 100%; border-radius: 12px 12px 0 0;
+    background: linear-gradient(to top, var(--cyan), var(--blue));
+    transition: transform 0.2s;
+    cursor: pointer;
+  }
+  .bar:hover { transform: scaleY(1.03); transform-origin: bottom; }
+  .bar-val { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--cyan); }
+  .bar-year { font-size: 0.78rem; color: var(--muted); }
+
+  /* ---- ACHIEVEMENTS ---- */
+  .ach-card {
+    background: var(--bg2); border: 1px solid var(--white10);
+    border-radius: 24px; padding: 32px;
+    transition: border-color 0.2s;
+  }
+  .ach-card:hover { border-color: var(--cyan-border); }
+  .ach-card .ach-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem; color: var(--cyan); line-height: 1; margin-bottom: 12px;
+  }
+  .ach-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+
+  /* ---- CLIENTS ---- */
+  .client-card {
+    background: var(--white5); border: 1px solid var(--white10);
+    border-radius: 24px; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .client-card:hover { border-color: var(--cyan-border); }
+  .client-card-img { height: 160px; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .client-card-img img { max-height: 100%; max-width: 100%; object-fit: contain; }
+  .client-card-body { padding: 18px 20px; }
+  .client-card-body h3 { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 600; line-height: 1.4; color: var(--text); }
+
+  /* ---- CONTACT ---- */
+  .contact-bg { background: linear-gradient(to bottom, var(--bg2), #020c15); }
+  .contact-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 40px; }
+  .contact-card {
+    background: var(--white5); border: 1px solid var(--white10);
+    border-radius: 20px; padding: 28px 24px;
+  }
+  .contact-card h3 { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--cyan); margin-bottom: 8px; }
+  .contact-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.5; word-break: break-word; }
+  .wa-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 40px; border-radius: 16px;
+    background: var(--cyan); color: #000;
+    font-weight: 700; text-decoration: none; font-family: 'Syne', sans-serif;
+    font-size: 1rem; letter-spacing: 0.5px;
+    box-shadow: 0 8px 48px rgba(0,212,232,0.3);
+    transition: all 0.2s;
+  }
+  .wa-btn:hover { background: #33dff0; transform: translateY(-2px); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    border-top: 1px solid var(--white10);
+    padding: 28px 40px; text-align: center;
+    color: var(--muted); font-size: 0.8rem;
+    font-family: 'Syne', sans-serif;
+    position: relative; z-index: 1;
+  }
+  footer span { color: var(--cyan); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 1100px) {
+    .cards4 { grid-template-columns: repeat(2,1fr); }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .contact-grid { grid-template-columns: repeat(2,1fr); }
+  }
+  @media (max-width: 720px) {
+    nav { padding: 0 20px; }
+    .nav-links, .nav-cta { display: none; }
+    .hero { padding: 90px 20px 40px; }
+    .sec { padding: 70px 20px; }
+    .branches, .cards3, .pmc-grid { grid-template-columns: 1fr; }
+    .cards4 { grid-template-columns: 1fr; }
+    .project-imgs { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+    .bar-chart { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BG ORBS -->
+<div class="orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">AYMANS INFRA</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#technology">Technology</a></li>
+      <li><a href="#growth">Growth</a></li>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="https://wa.me/919955119966" target="_blank" class="nav-cta">WhatsApp Us</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="badge">Specialists in Irrigation, Flood Management & Water Resources Since 2005</div>
+      <h1 class="hero-title">
+        Engineering The
+        <span>Future Of Water Infrastructure</span>
+      </h1>
+      <p class="hero-desc">AYMANS Infra delivers world-class irrigation, water resources, flood control and infrastructure consultancy solutions across India through modern engineering practices and advanced survey technologies.</p>
+      <div class="founder-card">
+        <p>Founder & Managing Director</p>
+        <h2>S.M. NASEER AHMED</h2>
+      </div>
+      <div class="btn-row">
+        <a href="#projects" class="btn-primary">Explore Projects</a>
+        <a href="https://wa.me/919955119966" target="_blank" class="btn-ghost">Contact On WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="rings">
+        <div class="ring ring1"></div>
+        <div class="ring ring2"></div>
+        <div class="ring ring3"></div>
+      </div>
+      <div class="hero-logo-box">
+        <h2>AYMANS</h2>
+        <p>IRRIGATION & WATER RESOURCES</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <h2>About <span>AYMANS Infra</span></h2>
+    </div>
+    <p class="about-desc">AYMANS Infra is a specialized irrigation and water resources engineering consultancy with expertise in DPR preparation, flood management systems, hydrographic surveys, canal modernization, GIS mapping and water infrastructure planning. Since 2005, the company has delivered major infrastructure projects across Bihar, Telangana and multiple Indian states.</p>
+    <div class="branches">
+      <div class="branch-card"><h3>Branch Office</h3><p>Patna (Phulwari Sharif), Bihar</p></div>
+      <div class="branch-card"><h3>Branch Office</h3><p>Muzaffarpur, Bihar</p></div>
+      <div class="branch-card"><h3>Branch Office</h3><p>Nalgonda, Telangana</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE SERVICES -->
+<section id="services" class="sec sec-alt">
+  <div class="sec-inner">
+    <div class="sec-head"><h2>Core <span>Services</span></h2></div>
+    <div class="cards4">
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800" alt="DPR Preparation"/>
+        <div class="img-card-body"><div class="img-card-icon"></div><h3>Detailed Project Report (DPR) Preparation</h3></div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=800" alt="Irrigation"/>
+        <div class="img-card-body"><div class="img-card-icon"></div><h3>Irrigation Infrastructure Planning</h3></div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1547683905-f686c993aae5?q=80&w=800" alt="Flood"/>
+        <div class="img-card-body"><div class="img-card-icon"></div><h3>Flood Management Systems</h3></div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=800" alt="Water Resources"/>
+        <div class="img-card-body"><div class="img-card-icon"></div><h3>Water Resources Engineering</h3></div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=800" alt="Canal"/>
+        <div class="img-card-body"><div class="img-card-icon"></div><h3>Canal Modernization & Rehabilitation</h3></div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?q=80&w=800" alt="Survey"/>
+        <div class="img-card-body"><div class="img-card-icon"></div><h3>Hydrographic & DGPS Surveys</h3></div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=800" alt="GIS"/>
+        <div class="img-card-body"><div class="img-card-icon"></div><h3>GIS Mapping & Remote Sensing</h3></div>
+      </div>
+      <div class="img-card">
+        <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=800" alt="PMC"/>
+        <div class="img-card-body"><div class="img-card-icon"></div><h3>Project Management Consultancy</h3></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY STRENGTHS -->
+<section id="strengths" class="sec">
+  <div class="sec-inner">
+    <div class="sec-head"><h2>Key <span>Strengths</span></h2></div>
+    <div class="cards3">
+      <div class="strength-card"><div class="num">01</div><p>Specialists in irrigation engineering since 2005</p></div>
+      <div class="strength-card"><div class="num">02</div><p>Government empanelled consultancy services</p></div>
+      <div class="strength-card"><div class="num">03</div><p>Advanced survey & GIS technologies</p></div>
+      <div class="strength-card"><div class="num">04</div><p>Multi-state infrastructure execution</p></div>
+      <div class="strength-card"><div class="num">05</div><p>Expert engineering and project management team</p></div>
+      <div class="strength-card"><div class="num">06</div><p>Large-scale flood management expertise</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="sec sec-alt">
+  <div class="sec-inner">
+    <div class="sec-head"><h2>Major DPR <span>Projects</span></h2></div>
+    <div class="project-imgs">
+      <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=900" alt="Project"/>
+      <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?q=80&w=900" alt="Project"/>
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=900" alt="Project"/>
+      <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=900" alt="Project"/>
+    </div>
+
+    <!-- Budget Group: 0–500 Cr -->
+    <div class="project-table-wrap">
+      <div class="table-header"><h3>Budget Range: ₹0 – 500 Cr</h3></div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>S.No</th><th>Project Name</th><th>Project Cost</th><th>Year</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="sno">1</td><td>Paimar River Restoration</td><td>₹320 Cr</td><td>2018</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">2</td><td>Noanwan Irrigation Scheme</td><td>₹280 Cr</td><td>2019</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">3</td><td>Daili Weir Irrigation Scheme</td><td>₹410 Cr</td><td>2020</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">4</td><td>Maira Weir Rehabilitation</td><td>₹190 Cr</td><td>2018</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">5</td><td>Kundghat Canal Restoration</td><td>₹260 Cr</td><td>2019</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">6</td><td>Nad Minor Irrigation Works</td><td>₹340 Cr</td><td>2021</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">7</td><td>Agricultural Drainage Improvement</td><td>₹150 Cr</td><td>2020</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">8</td><td>Village Water Distribution Network</td><td>₹220 Cr</td><td>2022</td><td><span class="status-badge">Completed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Budget Group: 500–1000 Cr -->
+    <div class="project-table-wrap">
+      <div class="table-header"><h3>Budget Range: ₹500 – 1000 Cr</h3></div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>S.No</th><th>Project Name</th><th>Project Cost</th><th>Year</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="sno">1</td><td>Belharni Irrigation Scheme</td><td>₹720 Cr</td><td>2021</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">2</td><td>Kharighati Irrigation Scheme</td><td>₹890 Cr</td><td>2022</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">3</td><td>Jhagrawa Canal Development</td><td>₹610 Cr</td><td>2021</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">4</td><td>Bhawanipur Sub Distributory</td><td>₹780 Cr</td><td>2023</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">5</td><td>Danwar Jheel Development</td><td>₹950 Cr</td><td>2022</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">6</td><td>Canal Modernization Program</td><td>₹680 Cr</td><td>2020</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">7</td><td>Flood Embankment Strengthening</td><td>₹840 Cr</td><td>2024</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">8</td><td>River Desilting Infrastructure</td><td>₹560 Cr</td><td>2023</td><td><span class="status-badge">Completed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Budget Group: 1000–5000 Cr -->
+    <div class="project-table-wrap">
+      <div class="table-header"><h3>Budget Range: ₹1000 – 5000 Cr</h3></div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>S.No</th><th>Project Name</th><th>Project Cost</th><th>Year</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="sno">1</td><td>Bagmati Flood Scheme Phase-IV</td><td>₹2400 Cr</td><td>2023</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">2</td><td>Sakari River Weir Project</td><td>₹1800 Cr</td><td>2023</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">3</td><td>Khariyapipra Irrigation Scheme</td><td>₹3100 Cr</td><td>2022</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">4</td><td>Chausa Canal Restoration</td><td>₹2200 Cr</td><td>2021</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">5</td><td>Kudra Distributary Restoration</td><td>₹1700 Cr</td><td>2020</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">6</td><td>Mohane River Weir Project</td><td>₹4300 Cr</td><td>2024</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">7</td><td>Major Canal Rehabilitation Works</td><td>₹2600 Cr</td><td>2025</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">8</td><td>Integrated Water Management Project</td><td>₹3900 Cr</td><td>2023</td><td><span class="status-badge">Completed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Budget Group: 5000–10000 Cr -->
+    <div class="project-table-wrap">
+      <div class="table-header"><h3>Budget Range: ₹5000 – 10000 Cr</h3></div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>S.No</th><th>Project Name</th><th>Project Cost</th><th>Year</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="sno">1</td><td>Bagmati Flood Scheme Phase-II</td><td>₹6200 Cr</td><td>2024</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">2</td><td>Sone Canal Modernization</td><td>₹7400 Cr</td><td>2025</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">3</td><td>Bagmati Flood Scheme Phase-III</td><td>₹8100 Cr</td><td>2023</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">4</td><td>Western Main Canal Restoration</td><td>₹9300 Cr</td><td>2025</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">5</td><td>Statewide Irrigation Infrastructure Mission</td><td>₹5600 Cr</td><td>2022</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">6</td><td>Large Scale Flood Protection Program</td><td>₹8700 Cr</td><td>2024</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">7</td><td>Multi-District Water Resource Upgrade</td><td>₹6800 Cr</td><td>2023</td><td><span class="status-badge">Completed</span></td></tr>
+            <tr><td class="sno">8</td><td>National River Engineering Initiative</td><td>₹9900 Cr</td><td>2025</td><td><span class="status-badge">Completed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PMC & COMMAND AREA -->
+<section id="pmcw" class="sec">
+  <div class="sec-inner">
+    <div class="sec-head"><h2>Project Management & <span>Command Area Works</span></h2></div>
+    <div class="pmc-grid">
+      <div class="pmc-card">
+        <h3>Project Management Consultancy</h3>
+        <ul>
+          <li>Construction Supervision & Monitoring</li>
+          <li>Quality Assurance & Quality Control</li>
+          <li>Contract & Tender Management</li>
+          <li>Flood Protection Supervision</li>
+          <li>Canal Restoration Monitoring</li>
+          <li>Infrastructure Execution Planning</li>
+        </ul>
+      </div>
+      <div class="pmc-card">
+        <h3>Command Area Development Works</h3>
+        <ul>
+          <li>Canal Network Modernization</li>
+          <li>Irrigation Distribution Systems</li>
+          <li>Water Resource Optimization</li>
+          <li>Field Channel Development</li>
+          <li>Hydraulic Infrastructure Planning</li>
+          <li>Agricultural Water Management</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section id="technology" class="sec sec-alt">
+  <div class="sec-inner">
+    <div class="sec-head"><h2>Advanced <span>Technologies</span></h2></div>
+    <div class="cards3">
+      <div class="img-card"><img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=800" alt="GIS"/><div class="img-card-body"><div class="img-card-icon"></div><h3>GIS & Remote Sensing</h3></div></div>
+      <div class="img-card"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=800" alt="DGPS"/><div class="img-card-body"><div class="img-card-icon"></div><h3>DGPS & Total Station Surveys</h3></div></div>
+      <div class="img-card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800" alt="Hydrographic"/><div class="img-card-body"><div class="img-card-icon"></div><h3>Hydrographic Survey Systems</h3></div></div>
+      <div class="img-card"><img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?q=80&w=800" alt="Drone"/><div class="img-card-body"><div class="img-card-icon"></div><h3>Drone Survey Technology</h3></div></div>
+      <div class="img-card"><img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?q=80&w=800" alt="LiDAR"/><div class="img-card-body"><div class="img-card-icon"></div><h3>LiDAR Mapping Solutions</h3></div></div>
+      <div class="img-card"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800" alt="AutoCAD"/><div class="img-card-body"><div class="img-card-icon"></div><h3>AutoCAD Civil 3D</h3></div></div>
+      <div class="img-card"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=800" alt="HEC-RAS"/><div class="img-card-body"><div class="img-card-icon"></div><h3>HEC-RAS Flood Modelling</h3></div></div>
+      <div class="img-card"><img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?q=80&w=800" alt="Satellite"/><div class="img-card-body"><div class="img-card-icon"></div><h3>Satellite Data Analysis</h3></div></div>
+      <div class="img-card"><img src="https://images.unsplash.com/photo-1473773508845-188df298d2d1?q=80&w=800" alt="BIM"/><div class="img-card-body"><div class="img-card-icon"></div><h3>Real-Time Water Resource Monitoring</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GROWTH -->
+<section id="growth" class="sec">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <h2>Company <span>Growth</span></h2>
+      <p>Annual turnover growth representation over the years.</p>
+    </div>
+    <div class="growth-box">
+      <div class="bar-chart" id="barChart"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="sec sec-alt">
+  <div class="sec-inner">
+    <div class="sec-head"><h2>Achievements & <span>Empanelments</span></h2></div>
+    <div class="cards3">
+      <div class="ach-card"><div class="ach-num">01</div><p>Successfully delivered 70+ infrastructure projects</p></div>
+      <div class="ach-card"><div class="ach-num">02</div><p>Trusted by Water Resources Departments across Bihar</p></div>
+      <div class="ach-card"><div class="ach-num">03</div><p>Specialized expertise in flood control systems</p></div>
+      <div class="ach-card"><div class="ach-num">04</div><p>Advanced irrigation modernization consultancy</p></div>
+      <div class="ach-card"><div class="ach-num">05</div><p>Recognized engineering consultancy in water resources sector</p></div>
+      <div class="ach-card"><div class="ach-num">06</div><p>Multi-crore DPR preparation and execution experience</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients" class="sec">
+  <div class="sec-inner">
+    <div class="sec-head"><h2>Our <span>Clients</span></h2></div>
+    <div class="cards4">
+      <div class="client-card">
+        <div class="client-card-img"><img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Government_of_Bihar_Logo.svg" alt="Bihar WRD"/></div>
+        <div class="client-card-body"><h3>Water Resources Department, Bihar</h3></div>
+      </div>
+      <div class="client-card">
+        <div class="client-card-img"><img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Government_of_Bihar_Logo.svg" alt="Flood Control"/></div>
+        <div class="client-card-body"><h3>Flood Control Division</h3></div>
+      </div>
+      <div class="client-card">
+        <div class="client-card-img"><img src="https://upload.wikimedia.org/wikipedia/en/8/83/Indian_Railways.svg" alt="Railway"/></div>
+        <div class="client-card-body"><h3>East Central Railway</h3></div>
+      </div>
+      <div class="client-card">
+        <div class="client-card-img" style="background:#f5f5f5"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=400" alt="DHI" style="object-fit:cover;max-height:100%;width:100%"/></div>
+        <div class="client-card-body"><h3>DHI India Water & Environment Pvt Ltd</h3></div>
+      </div>
+      <div class="client-card">
+        <div class="client-card-img"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=400" alt="Avantika" style="object-fit:cover;max-height:100%;width:100%"/></div>
+        <div class="client-card-body"><h3>Avantika Contractors</h3></div>
+      </div>
+      <div class="client-card">
+        <div class="client-card-img"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=400" alt="GHRA" style="object-fit:cover;max-height:100%;width:100%"/></div>
+        <div class="client-card-body"><h3>GHRA JV</h3></div>
+      </div>
+      <div class="client-card">
+        <div class="client-card-img"><img src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?q=80&w=400" alt="Harvins" style="object-fit:cover;max-height:100%;width:100%"/></div>
+        <div class="client-card-body"><h3>Harvins Constructions</h3></div>
+      </div>
+      <div class="client-card">
+        <div class="client-card-img"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=400" alt="PSR" style="object-fit:cover;max-height:100%;width:100%"/></div>
+        <div class="client-card-body"><h3>PSR Infra Structures Pvt Ltd</h3></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec contact-bg">
+  <div class="sec-inner" style="text-align:center">
+    <div class="sec-head"><h2>Get In <span>Touch</span></h2></div>
+    <div class="contact-grid">
+      <div class="contact-card"><h3>Patna Office</h3><p>Phulwari Sharif, Bihar</p></div>
+      <div class="contact-card"><h3>Muzaffarpur Office</h3><p>Muzaffarpur, Bihar</p></div>
+      <div class="contact-card"><h3>Phone</h3><p>+91 9955119966</p></div>
+      <div class="contact-card"><h3>Email</h3><p>aymansinfracec@gmail.com</p></div>
+    </div>
+    <a href="https://wa.me/919955119966" target="_blank" class="wa-btn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.109.55 4.09 1.512 5.814L.057 23.59l5.91-1.45A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.663-.5-5.197-1.375l-.373-.222-3.507.86.884-3.424-.243-.393A9.965 9.965 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Message Us On WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  © 2025 <span>AYMANS Infra</span> — Irrigation & Water Resources Engineering Consultancy. All rights reserved.
+</footer>
+
+<script>
+  // Bar Chart
+  const growthData = [
+    { year: '2018', turnover: 1.2 },
+    { year: '2019', turnover: 1.8 },
+    { year: '2020', turnover: 2.6 },
+    { year: '2021', turnover: 3.9 },
+    { year: '2022', turnover: 4.7 },
+    { year: '2023', turnover: 5.3 },
+    { year: '2024', turnover: 6.07 },
+  ];
+  const maxVal = Math.max(...growthData.map(d => d.turnover));
+  const chartEl = document.getElementById('barChart');
+  growthData.forEach(d => {
+    const pct = (d.turnover / maxVal) * 100;
+    chartEl.innerHTML += `
+      <div class="bar-col">
+        <div class="bar-val">${d.turnover} Cr</div>
+        <div class="bar" style="height:${pct}%" title="${d.year}: ${d.turnover} Cr"></div>
+        <div class="bar-year">${d.year}</div>
+      </div>
+    `;
+  });
+</script>
+</body>
+</html>
